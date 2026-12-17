@@ -39,7 +39,7 @@
     <div id="fatal-error" class="error" role="alert"></div>
     <p id="update-note" class="fine"></p>
     <section id="overview" class="section">
-      <div class="section-title"><div><div class="eyebrow muted">01 / PANORAMA FINANCEIRO</div><h2>De onde vem. Para onde vai.</h2><div class="subtitle">Escolha um período para atualizar todo o painel.</div></div><span id="period-label" class="period-label" aria-live="polite"></span></div>
+      <div class="section-title"><div><div class="eyebrow muted">PANORAMA FINANCEIRO</div><h2>De onde vem. Para onde vai.</h2><div class="subtitle">Escolha um período para atualizar todo o painel.</div></div><span id="period-label" class="period-label" aria-live="polite"></span></div>
       <div class="filters" role="group" aria-label="Filtrar período">
         <button class="filter" data-period="all" aria-pressed="true">Todos</button><button class="filter" data-period="2024" aria-pressed="false">2024</button><button class="filter" data-period="2025" aria-pressed="false">2025</button><button class="filter" data-period="2026" aria-pressed="false">2026</button><button class="filter" data-period="last12" aria-pressed="false">Últimos 12 meses</button><button class="filter" data-period="old" aria-pressed="false">Antiga gestão · set/24–jun/26</button><button class="filter" data-period="new" aria-pressed="false">Nova gestão · 2º sem/26</button>
       </div>
@@ -56,7 +56,6 @@
       <div class="insight" aria-live="polite"><strong>O que isso significa?</strong><p id="overview-insight"></p><a href="#coverage">Entenda a cobertura sem acordos</a></div>
       <div id="chart-error" class="error" role="alert">Não foi possível carregar os gráficos. Verifique sua conexão com a internet e recarregue a página. Os indicadores, as tabelas e as calculadoras continuam disponíveis.</div>
       <div class="section-title section"><div><h2>Gráficos e despesas por categoria</h2><div class="subtitle">Explore a evolução das contas e os gastos do período selecionado.</div></div></div>
-      <details class="disclosure" id="financial-details"><summary>Ver gráficos e despesas por categoria</summary><div class="disclosure-content">
       <div class="grid-2">
         <article class="card chart-card"><div class="chart-head"><div><h3>Receitas × despesas</h3><div class="subtitle">O movimento de cada mês</div></div><div class="legend"><span><i class="dot"></i>Receitas</span><span><i class="dot red"></i>Despesas</span></div></div><div class="chart-wrap"><canvas id="flow-chart" role="img" aria-label="Receitas e despesas mensais, disponíveis também na tabela mês a mês"></canvas></div></article>
         <article class="card chart-card"><div class="chart-head"><div><h3>Resultado mensal</h3><div class="subtitle">Verde: superávit · vermelho: déficit</div></div><span class="tag">Receitas − despesas</span></div><div class="chart-wrap"><canvas id="result-chart" role="img" aria-label="Resultado mensal, disponível também na tabela mês a mês"></canvas></div></article>
@@ -78,10 +77,9 @@
           </div></details>
         </div>
       </article>
-      </div></details>
     </section>
     <section id="coverage" class="section">
-      <div class="section-title"><div><div class="eyebrow muted">02 / A RECEITA RECORRENTE</div><h2>Sem os acordos, a taxa atual cobre as despesas?</h2><div class="subtitle">Acordos são os recebimentos explicitamente marcados “ACORDO” nos demonstrativos. Retirá-los mostra a dependência dessas entradas.</div></div></div>
+      <div class="section-title"><div><div class="eyebrow muted">A RECEITA RECORRENTE</div><h2>Sem os acordos, a taxa atual cobre as despesas?</h2><div class="subtitle">Acordos são os recebimentos explicitamente marcados “ACORDO” nos demonstrativos. Retirá-los mostra a dependência dessas entradas.</div></div></div>
       <div class="grid-2 coverage-layout">
         <article class="calculator"><div class="calculator-top"><div class="eyebrow muted">COBERTURA SEM ACORDOS</div><div id="coverage-big" class="coverage-big"></div><div class="progress" role="img" aria-label="Proporção das despesas coberta sem acordos"><span id="coverage-bar"></span></div><p id="coverage-answer"></p></div><div class="calculator-body"><div id="coverage-explanation"></div><p class="fine">É uma leitura do caixa observado. “Sem acordos” inclui outras receitas e pagamentos de taxas referentes a outros meses, quando não marcados como acordo.</p><div id="coverage-equation" class="formula"></div></div></article>
         <article class="card coverage-chart-card" aria-labelledby="coverage-chart-title">
@@ -102,7 +100,7 @@
       </div>
     </section>
     <section id="history" class="section">
-      <div class="section-title"><div><div class="eyebrow muted">03 / OS DADOS ABERTOS</div><h2>Mês a mês, sem atalhos.</h2><div class="subtitle">Valores por competência do demonstrativo, não pelo mês do boleto.</div></div><span class="tag">Valores em R$</span></div>
+      <div class="section-title"><div><div class="eyebrow muted">OS DADOS ABERTOS</div><h2>Mês a mês, sem atalhos.</h2><div class="subtitle">Valores por competência do demonstrativo, não pelo mês do boleto.</div></div><span class="tag">Valores em R$</span></div>
       <details class="disclosure" id="history-details"><summary>Ver tabela mês a mês</summary><div class="disclosure-content">
         <div class="card table-card"><div class="table-wrap" tabindex="0" role="region" aria-label="Demonstrativos mensais"><table><thead><tr><th>Mês</th><th>Receitas</th><th>Despesas</th><th>Acordos</th><th>Sem acordos</th><th>Cobertura¹</th><th>Resultado</th></tr></thead><tbody id="monthly-body"></tbody><tfoot id="monthly-foot"></tfoot></table></div></div>
         <p class="fine">¹ Receita sem acordos ÷ despesas. O total usa a razão entre as somas, não a média das porcentagens mensais.</p>
@@ -118,7 +116,7 @@
       <p class="fine">Esta projeção escala o boleto informado pelo fator do período. Não é uma proposta de cobrança e não é a mesma metodologia da simulação com a planta.</p></article></div></details>
     </section>
     <section id="simulation" class="section">
-      <div class="section-title"><div><div class="eyebrow muted">04 / CENÁRIOS, NÃO PREVISÕES</div><h2>Simulação com a planta</h2><div class="subtitle">Quanto seria necessário arrecadar para cobrir a despesa média e manter uma margem livre?</div></div><span class="tag">Parâmetros editáveis · cálculo local</span></div>
+      <div class="section-title"><div><div class="eyebrow muted">CENÁRIOS, NÃO PREVISÕES</div><h2>Simulação com a planta</h2><div class="subtitle">Quanto seria necessário arrecadar para cobrir a despesa média e manter uma margem livre?</div></div><span class="tag">Parâmetros editáveis · cálculo local</span></div>
       <details class="disclosure" id="simulation-details"><summary>Ver simulação com a planta</summary><div class="disclosure-content">
       <p class="fine">O boleto simulado usa a área do lote e o boleto atual informados em <a href="#personal-details">Qual seria o R$/m² ideal?</a>. Os valores iniciais são ilustrativos.</p>
       <div class="grid-2">
@@ -133,7 +131,7 @@
       </div></details>
     </section>
     <section id="blocks" class="section">
-      <div class="section-title"><div><div class="eyebrow muted">05 / O LOTEAMENTO</div><h2>Um olhar por quadra</h2><div class="subtitle">Áreas estimadas a partir da planta · quadras A–O</div></div></div>
+      <div class="section-title"><div><div class="eyebrow muted">O LOTEAMENTO</div><h2>Um olhar por quadra</h2><div class="subtitle">Áreas estimadas a partir da planta · quadras A–O</div></div></div>
       <details class="disclosure" id="blocks-details"><summary>Ver detalhes por quadra</summary><div class="disclosure-content">
       <div class="notice" style="margin-bottom:16px"><span aria-hidden="true">ⓘ</span><div><strong>As áreas são estimativas e há uma diferença entre as referências.</strong> A área informada inicialmente era de aproximadamente 93.501 m²; a conferência dos contornos da planta resultou em 95.682,11 m² (cerca de 2,3% a mais). A simulação usa essa estimativa como padrão editável. As áreas não substituem uma medição oficial.</div></div>
       <article class="card quadra-grid"><div><h3>A base física da simulação</h3><div class="stats-inline"><div><div class="plant-stat" id="plant-count">199</div><span class="fine">lotes conferidos</span></div><div><div class="plant-stat">15</div><span class="fine">quadras</span></div></div><div class="plant-stat" id="plant-area"></div><p class="fine" id="plant-note"></p><p class="fine">O boleto médio simulado usa a área média de cada quadra × o R$/m² necessário do cenário. Os parâmetros editáveis não alteram a geometria da planta. O total/média abaixo se refere somente à planta.</p><p id="blocks-scenario" class="fine"></p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Lotes e simulação por quadra"><table><thead><tr><th>Quadra</th><th>Nº de lotes</th><th>Área média estimada</th><th>Boleto médio simulado</th></tr></thead><tbody id="blocks-body"></tbody><tfoot id="blocks-foot"></tfoot></table></div></article>
@@ -332,7 +330,6 @@
       document.querySelector(".filters").addEventListener("click",event=>{const button=event.target.closest("[data-period]");if(!button)return;period=button.dataset.period;selectedMonth="all";document.querySelectorAll("[data-period]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));render()});
       $("month-filter").addEventListener("change",()=>{selectedMonth=$("month-filter").value;render()});
       $("clear-chart-month").addEventListener("click",()=>{selectedMonth="all";render();$("coverage-chart-title").focus({preventScroll:true})});
-      $("financial-details").addEventListener("toggle",()=>{if($("financial-details").open)requestAnimationFrame(()=>{Object.values(charts).forEach(chart=>{if($("financial-details").contains(chart.canvas))chart.resize()})})});
       const linkedDetails={"#history":"history-details","#simulation":"simulation-details","#personal-details":"personal-details","#blocks":"blocks-details"};
       document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",()=>{const id=linkedDetails[link.getAttribute("href")];if(id)$(id).open=true}));
       const openDetailsFromHash=()=>{const id=linkedDetails[location.hash];if(id)$(id).open=true};
