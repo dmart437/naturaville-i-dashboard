@@ -41,7 +41,7 @@
     <section id="overview" class="section">
       <div class="section-title"><div><div class="eyebrow muted">PANORAMA FINANCEIRO</div><h2>De onde vem. Para onde vai.</h2><div class="subtitle">Escolha um período para atualizar todo o painel.</div></div><span id="period-label" class="period-label" aria-live="polite"></span></div>
       <div class="filters" role="group" aria-label="Filtrar período">
-        <button class="filter" data-period="all" aria-pressed="true">Todos</button><button class="filter" data-period="2024" aria-pressed="false">2024</button><button class="filter" data-period="2025" aria-pressed="false">2025</button><button class="filter" data-period="2026" aria-pressed="false">2026</button><button class="filter" data-period="last12" aria-pressed="false">Últimos 12 meses</button><button class="filter" data-period="old" aria-pressed="false">Antiga gestão · set/24–jun/26</button><button class="filter" data-period="new" aria-pressed="false">Nova gestão · 2º sem/26</button>
+        <button class="filter" data-period="all" aria-pressed="false">Todos</button><button class="filter" data-period="2024" aria-pressed="false">2024</button><button class="filter" data-period="2025" aria-pressed="false">2025</button><button class="filter" data-period="2026" aria-pressed="false">2026</button><button class="filter" data-period="last12" aria-pressed="true">Últimos 12 meses</button><button class="filter" data-period="old" aria-pressed="false">Antiga gestão · set/24–jun/26</button><button class="filter" data-period="new" aria-pressed="false">Nova gestão · 2º sem/26</button>
       </div>
       <div class="month-filter"><label for="month-filter">Mês do demonstrativo</label><select id="month-filter" aria-describedby="month-filter-help"><option value="all">Todos os meses</option></select><p id="month-filter-help" class="fine">Meses do período escolhido. Ao trocar o período, o mês volta para “Todos os meses”.</p></div>
       <div id="missing-notice" class="notice" role="status"><span aria-hidden="true">ⓘ</span><div id="missing-description"></div></div>
@@ -157,7 +157,7 @@
     const monthLabel = key => {const [year,month]=key.split("-");return ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][Number(month)-1]+"/"+year};
     const sum = (rows,key) => rows.reduce((total,row)=>total+row[key],0);
     const safeText = value => String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-    let rows=[], expenses=[], selected=[], timeline=[], timelineKeys=[], category="", period="all", selectedMonth="all";
+    let rows=[], expenses=[], selected=[], timeline=[], timelineKeys=[], category="", period="last12", selectedMonth="all";
     const charts={};
     function shiftMonth(key,offset){const [year,month]=key.split("-").map(Number);return new Date(Date.UTC(year,month-1+offset,1)).toISOString().slice(0,7)}
     function monthKeys(start,end){const keys=[];for(let key=start;key<=end;key=shiftMonth(key,1))keys.push(key);return keys}
